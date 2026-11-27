@@ -16,4 +16,5 @@ fi
 chmod +x "$CORE_CONFIG_PATH"/can_scripts/*.sh "$CORE_CONFIG_PATH"/udev_scripts/*.sh
 source "$CORE_CONFIG_PATH/udev_scripts/create_udev_rules.sh"
 
+
 echo "\n=============== NERO CORE CONFIG DONE! ==============="
