@@ -53,13 +53,12 @@ WORKDIR /home/bender_ws/src
 RUN git clone https://github.com/reedhedges/AriaCoda.git && \
     git clone --recursive https://github.com/Hokuyo-aut/urg_node2.git && \
     git clone -b ros2 https://github.com/Slamtec/rplidar_ros.git && \
-    # Dynamixel driver (uchile fork, Sync Write) used by bender_real.xacro
     git clone https://github.com/uchile-robotics/dynamixel_hardware_interface.git && \
-    git clone https://github.com/ROBOTIS-GIT/dynamixel_interfaces.git && \
+    git clone -b ros2 --recurse-submodules https://github.com/agilexrobotics/agx_arm_ros.git && \
+    # git clone https://github.com/ROBOTIS-GIT/dynamixel_interfaces.git && \
     # Uchile dependencies
     git clone -b feat-jazzy https://github.com/uchile-robotics/bender_bringup.git && \
-    git clone -b ros2 --recurse-submodules https://github.com/agilexrobotics/agx_arm_ros.git && \
-    git clone https://github.com/uchile-robotics/bender_core.git && \
+    git clone -b bender-nero https://github.com/uchile-robotics/bender_core.git && \
     git clone https://github.com/uchile-robotics/uchile_common.git
 
 RUN rm -rf /usr/lib/python3/dist-packages/psutil* /usr/lib/python3/dist-packages/setuptools*
