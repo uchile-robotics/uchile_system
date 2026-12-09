@@ -43,6 +43,9 @@ RUN apt-get update && apt-get full-upgrade -y && \
         ros-jazzy-moveit-py \
         ros-jazzy-gz-ros2-control \
         ros-jazzy-gz-ros2-control-demos \
+        # camera on the compute: compressed images -> raw -> point cloud (bender_compute)
+        ros-jazzy-depth-image-proc \
+        ros-jazzy-image-transport-plugins \
         # CAN (NERO arm): candump/cansend, ip, and ethtool for agx_arm_ros/scripts
         can-utils iproute2 ethtool \
         libusb-1.0-0-dev && \
@@ -62,10 +65,10 @@ RUN git clone https://github.com/reedhedges/AriaCoda.git && \
     git clone https://github.com/uchile-robotics/uchile_common.git
 
 RUN rm -rf /usr/lib/python3/dist-packages/psutil* /usr/lib/python3/dist-packages/setuptools*
-RUN pip install --upgrade --ignore-installed "setuptools<80" "numpy<2" pyserial python-can "git+https://github.com/agilexrobotics/pyAgxArm.git" --break-system-packages
+# psutil: removed above, but the ros2 CLI needs it (ros2 topic/node/control)
+# requests: sam3_segment_node and graspgen_pick_bridge_node talk HTTP to the servers
+RUN pip install --upgrade --ignore-installed "setuptools<80" "numpy<2" psutil requests pyserial python-can "git+https://github.com/agilexrobotics/pyAgxArm.git" --break-system-packages
 
-# warehouse_ros_mongo (only used by agx_arm_moveit's optional warehouse DB) is not
-# released for Jazzy: skip it instead of editing the package.xml
 WORKDIR /home/bender_ws/src
 RUN apt-get update && \
     (rosdep init || true) && rosdep update --rosdistro=jazzy && \
