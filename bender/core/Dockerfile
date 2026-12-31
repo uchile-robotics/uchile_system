@@ -63,7 +63,7 @@ RUN git clone https://github.com/reedhedges/AriaCoda.git && \
     # git clone https://github.com/ROBOTIS-GIT/dynamixel_interfaces.git && \
     # Uchile dependencies
     git clone -b feat-jazzy https://github.com/uchile-robotics/bender_bringup.git && \
-    git clone -b bender-nero https://github.com/uchile-robotics/bender_core.git && \
+    git clone -b develop https://github.com/uchile-robotics/bender_core.git && \
     git clone https://github.com/uchile-robotics/uchile_common.git
 
 RUN rm -rf /usr/lib/python3/dist-packages/psutil* /usr/lib/python3/dist-packages/setuptools*
