@@ -39,7 +39,7 @@ git clone -b feat-jazzy git@github.com:uchile-robotics/uchile_high.git
 git clone -b main https://github.com/mgonzs13/yolo_ros.git
 ```
 
-`uchile_high` is private: you need to be a member of the [uchile-robotics](https://github.com/uchile-robotics) organization and have an [SSH key in your GitHub account](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/adding-a-new-ssh-key-to-your-github-account). To push changes to the other repositories, clone them with their SSH URL too (`git@github.com:uchile-robotics/<repository>.git`).
+`uchile_high` is private, so you need to be a member of the [uchile-robotics](https://github.com/uchile-robotics) organization and have an [SSH key in your GitHub account](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/adding-a-new-ssh-key-to-your-github-account). If you don't have access ask one of the lab tutors. If you need to push changes to the other repositories, clone them with their SSH URL too (`git@github.com:uchile-robotics/<repository>.git`).
 
 > **_NOTE:_** Keep the folder names and the location. If a folder is missing, Docker creates an empty one owned by root, and `git clone` fails afterwards. If that happens, stop the container, remove the empty folder with `sudo rmdir ~/uchile_robotics/<repository>` (only removes empty directories) and clone again.
 
@@ -202,7 +202,7 @@ To start only some parts, add for example `use_arms:=false` or `use_base:=false`
         lsusb                # everything connected by USB
         ```
 
-        - If it isn't in `lsusb`: it is disconnected or turned off. Check the cable and the power. ~~if the cable and power are ok God help you~~
+        - If it isn't in `lsusb`: it is disconnected or turned off. Check the cable and the power. ~~if the cable and power are ok God help you...~~
         - It is in `lsusb`, but the `/dev/...` path does not exist: the udev rule is missing. Repeat step 2, then unplug and replug the device.
         - You are not going to use it: comment out its line, like on your PC.
 
